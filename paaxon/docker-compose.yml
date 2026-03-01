@@ -1,0 +1,16 @@
+# PaaxonAI Technologies - Production run
+# Usage: docker compose up -d
+# Build with env: docker compose --env-file .env build
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_WHATSAPP_NUMBER: ${VITE_WHATSAPP_NUMBER:-919962264760}
+        VITE_WEB3FORMS_ACCESS_KEY: ${VITE_WEB3FORMS_ACCESS_KEY:-}
+        VITE_BASE_URL: ${VITE_BASE_URL:-}
+    ports:
+      - "8080:80"
+    restart: unless-stopped
